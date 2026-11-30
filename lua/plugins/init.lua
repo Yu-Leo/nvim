@@ -1,3 +1,5 @@
+local features = require "features"
+
 return {
   {
     "nvchad/base46",
@@ -78,11 +80,13 @@ return {
   },
   {
     "mason-org/mason.nvim",
+    enabled = features.mason,
     cmd = { "Mason", "MasonInstall", "MasonInstallAll", "MasonUpdate" },
     opts = require "configs.mason",
   },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
+    enabled = features.mason,
     opts = require "configs.mason-tool-installer",
     lazy = false,
   },
@@ -90,12 +94,16 @@ return {
     "nvim-treesitter/nvim-treesitter",
     event = { "BufReadPost", "BufNewFile" },
     cmd = { "TSInstall", "TSBufEnable", "TSBufDisable", "TSModuleInfo" },
+    branch = "master", -- TODO: main
     build = ":TSUpdate",
     config = function()
       require "configs.nvim-treesitter"
     end,
     dependencies = {
-      "nvim-treesitter/nvim-treesitter-textobjects",
+      {
+        "nvim-treesitter/nvim-treesitter-textobjects",
+        branch = "master", -- TODO: main
+      },
       "nvim-treesitter/nvim-treesitter-context",
     },
   },
@@ -154,7 +162,7 @@ return {
       "nvim-treesitter/nvim-treesitter",
       {
         "fredrikaverpil/neotest-golang",
-        version = "*",
+        version = "1.15.1", -- TODO: v2, after nvim-treesitter main branch
       },
     },
     config = function()
@@ -162,10 +170,10 @@ return {
     end,
   },
   {
-    "sindrets/diffview.nvim",
+    "Tarmean/diffview-plus.nvim",
     cmd = { "DiffviewOpen", "DiffviewFileHistory", "DiffviewClose" },
     config = function()
-      require "configs.diffview"
+      require "configs.diffview-plus"
     end,
   },
   {
@@ -228,11 +236,6 @@ return {
     opts = {},
   },
   {
-    "leath-dub/snipe.nvim",
-    event = "VeryLazy",
-    opts = require "configs.snipe",
-  },
-  {
     "kana/vim-textobj-line",
     dependencies = { "kana/vim-textobj-user" },
     event = "VeryLazy",
@@ -246,10 +249,5 @@ return {
     "linrongbin16/gitlinker.nvim",
     event = "VeryLazy",
     opts = require "configs.gitlinker",
-  },
-  {
-    "mistweaverco/kulala.nvim",
-    ft = { "http", "rest" },
-    opts = require "configs.kulala",
   },
 }

@@ -3,12 +3,15 @@ return {
     -- LSP
     "lua-language-server",
     "gopls",
-    "html-lsp",
+    -- "html-lsp",
+    -- "typescript-language-server",
 
     -- Formatters
     "gofumpt",
     "goimports",
     "golines",
     "stylua",
+    "prettier",
+    "taplo",
   },
 }

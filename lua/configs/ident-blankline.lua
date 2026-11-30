@@ -6,12 +6,12 @@ hooks.register(hooks.type.WHITESPACE, hooks.builtin.hide_first_space_indent_leve
 ibl.setup {
   indent = {
     char = "│",
-    highlight = "IblChar",
+    highlight = "IblIndent",
   },
   scope = {
     show_start = false,
     show_end = false,
     char = "│",
-    highlight = "IblScopeChar",
+    highlight = "IblScope",
   },
 }

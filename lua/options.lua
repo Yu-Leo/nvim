@@ -88,12 +88,21 @@ vim.filetype.add {
     brief = "brief",
     curl = "curl",
     http = "http",
+    j2 = "jinja",
   },
 }
 
 vim.filetype.add {
   pattern = {
     [".*%.env.*"] = "sh",
+  },
+}
+
+vim.filetype.add {
+  pattern = {
+    [".*/templates/.*%.tpl"] = "helm",
+    [".*/templates/.*%.ya?ml"] = "helm",
+    ["helmfile.*%.ya?ml"] = "helm",
   },
 }
 

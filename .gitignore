@@ -1,3 +1,4 @@
 cd-project.nvim.json
 .DS_Store
 private/
+/profile.local

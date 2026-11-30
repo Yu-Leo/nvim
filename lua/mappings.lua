@@ -55,7 +55,7 @@ map("v", "<BS>", '"_d', { noremap = true })
 
 map("i", "<C-p>", '<esc>"ppi', { noremap = true })
 
-map("n", "<C-d>", '"zY"zp', { desc = "Duplicate line" })
+map("n", "<A-d>", '"zY"zp', { desc = "Duplicate line", noremap = true })
 -- Cut & delete !>
 
 -- <! Scroll
@@ -89,11 +89,11 @@ map("n", "<leader>c", function()
   require("Yu-Leo.tabufline").close_buffer()
 end, { desc = "Buffer close" })
 
-map("n", "<leader>b", function()
+map("n", "<leader>B", function()
   require("Yu-Leo.tabufline").close_all_bufs()
 end, { desc = "Buffer close all" })
 
-map("n", "<leader>C", function()
+map("n", "<leader>b", function()
   require("Yu-Leo.buffers").close_all_hidden()
 end, { desc = "Buffer close all hidden" })
 
@@ -183,7 +183,7 @@ end, { desc = "Jump to empty lines" })
 -- Flash !>
 
 -- <! Telescope
-map("n", "<leader>F", function()
+map("n", "<leader>fj", function()
   require("telescope").extensions["recent-files"].recent_files {}
 end, { desc = "Telescope find files" })
 
@@ -201,10 +201,6 @@ end, { desc = "Telescope find words" })
 map("n", "<leader>fo", function()
   require("telescope.builtin").buffers()
 end, { desc = "Telescope find buffers" })
-
-map("n", "<leader>fj", function()
-  require("snipe").open_buffer_menu()
-end, { desc = "Find open buffers" })
 
 map("n", "<leader>fh", function()
   require("telescope.builtin").grep_string {
@@ -362,7 +358,7 @@ end, { desc = "Toggle relative number" })
 
 map("n", "<leader><leader>w", "<cmd>set wrap!<cr>", { desc = "Toggle line wraps", remap = true })
 
-map("n", "<leader><leader>s", "<cmd>TSContextToggle<cr>", { desc = "Toggle TS context", remap = true })
+map("n", "<leader><leader>s", "<cmd>TSContext toggle<cr>", { desc = "Toggle TS context", remap = true })
 
 map("n", "<leader><leader>v", "<cmd>TSPlaygroundToggle<CR>", { desc = "Toggle TS Playground", remap = true })
 
@@ -455,6 +451,7 @@ map("n", "<leader>V", function()
 end, { desc = "Toggle autoformat on save", remap = true })
 
 map("n", "<leader>L", ":Lazy<CR>", { desc = "Open Lazy" })
+map("n", "<leader>M", ":Mason<CR>", { desc = "Open Mason" })
 -- Some !>
 
 -- <! GitLinker
