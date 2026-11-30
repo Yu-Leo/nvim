@@ -1,4 +1,11 @@
 local options = {
+  format_on_save = function()
+    if vim.g.disable_autoformat then
+      return
+    end
+
+    return {}
+  end,
   formatters_by_ft = {
     lua = { "stylua", lsp_format = "fallback" },
     -- go = { "goimports", "golines", "gofumpt", lsp_format = "never" },

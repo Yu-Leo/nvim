@@ -30,18 +30,6 @@ require("Yu-Leo.statusline").autocmds()
 
 require "Yu-Leo.tabufline.autocmds"
 
-autocmd("BufWritePre", {
-  pattern = "*",
-  callback = function(args)
-    if vim.g.disable_autoformat then
-      return
-    end
-    require("conform").format {
-      bufnr = args.buf,
-    }
-  end,
-})
-
 autocmd({ "LspAttach" }, {
   callback = function(_)
     vim.lsp.codelens.refresh { bufnr = 0 }
