@@ -178,6 +178,7 @@ return {
   },
   {
     "ray-x/go.nvim",
+    version = "v0.11", -- master requires Neovim 0.12
     dependencies = {
       "ray-x/guihua.lua",
       "nvim-treesitter/nvim-treesitter",
